@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>RIFT ERASER — Ремонт телефонів</title>
+  <meta name="description" content="RIFT — модульний ремонт телефонів Apple iPhone, Samsung, Xiaomi, Google Pixel. Заміна дисплеїв, АКБ, задніх кришок, роз'ємів. Зв'язок з майстром: 093 485 72 95, @rift_eraser." />
+  <meta name="theme-color" content="#111111" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+  <!-- Tailwind CSS -->
+
+  <style>
+    :root {
+      --bg-cardboard: #111111;
+      --bg-surface: #191919;
+      --bg-surface-2: #222222;
+      --border-line: #2B2B2B;
+      --border-active: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-cardboard);
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle tactile matte designer paper texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)'/%3E%3C/svg%3E");
+    }
+
+    /* Chamfered corner accent badge/button matching the UI reference in monochrome RIFT style */
+    .chamfer-btn {
+      clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+      border-radius: 8px;
+    }
+
+    .chamfer-tag {
+      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+      border-radius: 6px;
+    }
+
+    /* Clean flat card surface */
+    .rift-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .rift-card:active {
+      transform: scale(0.99);
+    }
+
+    .rift-card-hover:hover {
+      border-color: #4A4A4A;
+      background-color: #1D1D1D;
+    }
+
+    /* View transitions */
+    .app-view {
+      display: none;
+      animation: viewEnter 0.2s ease-out forwards;
+    }
+
+    .app-view.active {
+      display: block;
+    }
+
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Bottom sheet modal */
+    .sheet-backdrop {
+      transition: opacity 0.22s ease;
+    }
+
+    .sheet-panel {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hide scrollbar cleanly */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .brand-device-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 0.75rem; }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  
+    /* Interaction safety: decorative layers never intercept taps. */
+    body::before { pointer-events: none !important; }
+    button, a, input, select, textarea, [role="button"] { pointer-events: auto; }
+    button { cursor: pointer; touch-action: manipulation; }
+    .app-view, .app-view * { -webkit-user-select: auto; }
+    img { pointer-events: none; }
+
+</style>
+<style id="rift-tailwind-built">/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-neutral-200: oklch(92.2% 0 0);
+    --color-neutral-300: oklch(87% 0 0);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-xl: 36rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --tracking-tight: -0.025em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --blur-xs: 4px;
+    --blur-md: 12px;
+    --blur-lg: 16px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-0 {
+    inset: calc(var(--spacing) * 0);
+  }
+  .inset-x-0 {
+    inset-inline: calc(var(--spacing) * 0);
+  }
+  .top-0 {
+    top: calc(var(--spacing) * 0);
+  }
+  .top-28 {
+    top: calc(var(--spacing) * 28);
+  }
+  .bottom-0 {
+    bottom: calc(var(--spacing) * 0);
+  }
+  .left-1\/2 {
+    left: calc(1/2 * 100%);
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .-mt-0\.5 {
+    margin-top: calc(var(--spacing) * -0.5);
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: calc(var(--spacing) * 1);
+  }
+  .mb-1 {
+    margin-bottom: calc(var(--spacing) * 1);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
+  .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
+  .h-20 {
+    height: calc(var(--spacing) * 20);
+  }
+  .h-24 {
+    height: calc(var(--spacing) * 24);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-7 {
+    width: calc(var(--spacing) * 7);
+  }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
+  }
+  .w-11 {
+    width: calc(var(--spacing) * 11);
+  }
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+  .w-20 {
+    width: calc(var(--spacing) * 20);
+  }
+  .w-\[116px\] {
+    width: 116px;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-xl {
+    max-width: var(--container-xl);
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1/2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .items-stretch {
+    align-items: stretch;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-start {
+    justify-content: flex-start;
+  }
+  .gap-1 {
+    gap: calc(var(--spacing) * 1);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-3\.5 {
+    gap: calc(var(--spacing) * 3.5);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .space-y-1 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 1) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 1) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-2 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-2\.5 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-3 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-4 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-5 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-6 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .divide-y {
+    :where(& > :not(:last-child)) {
+      --tw-divide-y-reverse: 0;
+      border-bottom-style: var(--tw-border-style);
+      border-top-style: var(--tw-border-style);
+      border-top-width: calc(1px * var(--tw-divide-y-reverse));
+      border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+    }
+  }
+  .divide-\[\#222222\] {
+    :where(& > :not(:last-child)) {
+      border-color: #222222;
+    }
+  }
+  .divide-\[\#252525\] {
+    :where(& > :not(:last-child)) {
+      border-color: #252525;
+    }
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .rounded-t-3xl {
+    border-top-left-radius: var(--radius-3xl);
+    border-top-right-radius: var(--radius-3xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-y {
+    border-block-style: var(--tw-border-style);
+    border-block-width: 1px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-l {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 1px;
+  }
+  .border-\[\#2B2B2B\] {
+    border-color: #2B2B2B;
+  }
+  .border-\[\#2C2C2C\] {
+    border-color: #2C2C2C;
+  }
+  .border-\[\#2E2E2E\] {
+    border-color: #2E2E2E;
+  }
+  .border-\[\#2F2F2F\] {
+    border-color: #2F2F2F;
+  }
+  .border-\[\#222222\] {
+    border-color: #222222;
+  }
+  .border-\[\#242424\] {
+    border-color: #242424;
+  }
+  .border-\[\#252525\] {
+    border-color: #252525;
+  }
+  .border-\[\#262626\] {
+    border-color: #262626;
+  }
+  .border-\[\#323232\] {
+    border-color: #323232;
+  }
+  .border-white {
+    border-color: var(--color-white);
+  }
+  .bg-\[\#1D1D1D\] {
+    background-color: #1D1D1D;
+  }
+  .bg-\[\#111111\] {
+    background-color: #111111;
+  }
+  .bg-\[\#111111\]\/95 {
+    background-color: color-mix(in oklab, #111111 95%, transparent);
+  }
+  .bg-\[\#141414\] {
+    background-color: #141414;
+  }
+  .bg-\[\#141414\]\/95 {
+    background-color: color-mix(in oklab, #141414 95%, transparent);
+  }
+  .bg-\[\#161616\] {
+    background-color: #161616;
+  }
+  .bg-\[\#191919\] {
+    background-color: #191919;
+  }
+  .bg-\[\#222222\] {
+    background-color: #222222;
+  }
+  .bg-\[\#242424\] {
+    background-color: #242424;
+  }
+  .bg-black\/80 {
+    background-color: color-mix(in srgb, #000 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 80%, transparent);
+    }
+  }
+  .bg-transparent {
+    background-color: transparent;
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .object-contain {
+    object-fit: contain;
+  }
+  .object-cover {
+    object-fit: cover;
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .px-1 {
+    padding-inline: calc(var(--spacing) * 1);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+  .pt-1 {
+    padding-top: calc(var(--spacing) * 1);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pt-3\.5 {
+    padding-top: calc(var(--spacing) * 3.5);
+  }
+  .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pb-4 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+  .pb-6 {
+    padding-bottom: calc(var(--spacing) * 6);
+  }
+  .pb-24 {
+    padding-bottom: calc(var(--spacing) * 24);
+  }
+  .pl-2\.5 {
+    padding-left: calc(var(--spacing) * 2.5);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[8px\] {
+    font-size: 8px;
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .text-\[12px\] {
+    font-size: 12px;
+  }
+  .text-\[13px\] {
+    font-size: 13px;
+  }
+  .text-\[14px\] {
+    font-size: 14px;
+  }
+  .text-\[15px\] {
+    font-size: 15px;
+  }
+  .text-\[16px\] {
+    font-size: 16px;
+  }
+  .text-\[17px\] {
+    font-size: 17px;
+  }
+  .text-\[19px\] {
+    font-size: 19px;
+  }
+  .text-\[20px\] {
+    font-size: 20px;
+  }
+  .text-\[22px\] {
+    font-size: 22px;
+  }
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-\[0\.12em\] {
+    --tw-tracking: 0.12em;
+    letter-spacing: 0.12em;
+  }
+  .tracking-\[0\.14em\] {
+    --tw-tracking: 0.14em;
+    letter-spacing: 0.14em;
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tracking-wide {
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .text-\[\#4A4A4A\] {
+    color: #4A4A4A;
+  }
+  .text-\[\#8E8E93\] {
+    color: #8E8E93;
+  }
+  .text-\[\#9A9AA0\] {
+    color: #9A9AA0;
+  }
+  .text-\[\#444\] {
+    color: #444;
+  }
+  .text-\[\#111111\] {
+    color: #111111;
+  }
+  .text-\[\#B0B0B5\] {
+    color: #B0B0B5;
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .tabular-nums {
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .antialiased {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .placeholder-\[\#666\] {
+    &::placeholder {
+      color: #666;
+    }
+  }
+  .placeholder-\[\#76767A\] {
+    &::placeholder {
+      color: #76767A;
+    }
+  }
+  .opacity-0 {
+    opacity: 0%;
+  }
+  .opacity-90 {
+    opacity: 90%;
+  }
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .backdrop-blur-lg {
+    --tw-backdrop-blur: blur(var(--blur-lg));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .backdrop-blur-md {
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .backdrop-blur-xs {
+    --tw-backdrop-blur: blur(var(--blur-xs));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+  .focus-within\:border-white {
+    &:focus-within {
+      border-color: var(--color-white);
+    }
+  }
+  .hover\:border-white {
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--color-white);
+      }
+    }
+  }
+  .hover\:bg-\[\#1D1D1D\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: #1D1D1D;
+      }
+    }
+  }
+  .hover\:bg-\[\#2A2A2A\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: #2A2A2A;
+      }
+    }
+  }
+  .hover\:bg-\[\#222222\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: #222222;
+      }
+    }
+  }
+  .hover\:bg-neutral-200 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-neutral-200);
+      }
+    }
+  }
+  .hover\:bg-white {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-white);
+      }
+    }
+  }
+  .hover\:text-\[\#111111\] {
+    &:hover {
+      @media (hover: hover) {
+        color: #111111;
+      }
+    }
+  }
+  .hover\:text-black {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-black);
+      }
+    }
+  }
+  .hover\:text-neutral-300 {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-neutral-300);
+      }
+    }
+  }
+  .hover\:text-white {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-white);
+      }
+    }
+  }
+  .focus\:border-white {
+    &:focus {
+      border-color: var(--color-white);
+    }
+  }
+  .focus\:outline-none {
+    &:focus {
+      --tw-outline-style: none;
+      outline-style: none;
+    }
+  }
+  .sm\:items-center {
+    @media (width >= 40rem) {
+      align-items: center;
+    }
+  }
+  .sm\:rounded-2xl {
+    @media (width >= 40rem) {
+      border-radius: var(--radius-2xl);
+    }
+  }
+  .sm\:border {
+    @media (width >= 40rem) {
+      border-style: var(--tw-border-style);
+      border-width: 1px;
+    }
+  }
+  .sm\:p-5 {
+    @media (width >= 40rem) {
+      padding: calc(var(--spacing) * 5);
+    }
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-space-y-reverse: 0;
+      --tw-divide-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-ordinal: initial;
+      --tw-slashed-zero: initial;
+      --tw-numeric-figure: initial;
+      --tw-numeric-spacing: initial;
+      --tw-numeric-fraction: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+    }
+  }
+}
+
+@layer base { body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; } }
+</style>
+</head>
+<body class="antialiased pb-24">
+
+  <!-- ==================== STICKY TOP HEADER & SEARCH BAR ==================== -->
+  <header class="sticky top-0 z-30 bg-[#111111]/95 backdrop-blur-md border-b border-[#262626]">
+    <div class="max-w-xl mx-auto px-4 pt-3 pb-3 space-y-2.5">
+      <!-- Row 1: RIFT Logo + Mode Pill + Quick Telegram -->
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="goHome()" class="flex items-center gap-2.5 text-left focus:outline-none" aria-label="RIFT На головну">
+          <!-- RIFT ERASER supplied brand mark -->
+          <img src="data:image/png;base64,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" alt="RIFT ERASER" class="h-10 w-[116px] object-contain bg-transparent mix-blend-screen" style="background:transparent" />
+          <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-[#8E8E93] border-l border-[#2B2B2B] pl-2.5">
+            Ремонт телефонів
+          </span>
+        </button>
+
+        <a href="https://t.me/rift_eraser" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#191919] border border-[#2B2B2B] hover:border-white text-[11px] font-semibold text-white transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+          <span>@rift_eraser</span>
+        </a>
+      </div>
+
+      <!-- Row 2: Search Input + White Search Button + White Chamfered Phone CTA (Exact screenshot layout) -->
+      <div class="flex items-stretch gap-2">
+        <div class="flex-1 flex items-stretch bg-[#191919] border border-[#2B2B2B] focus-within:border-white rounded-xl overflow-hidden transition-colors">
+          <input
+            id="globalSearchInput"
+            type="text"
+            placeholder="Пошук моделі (напр. iPhone 15, S24)..."
+            autocomplete="off"
+            class="w-full bg-transparent px-3.5 py-2.5 text-[13px] text-white placeholder-[#76767A] focus:outline-none"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden px-2.5 text-[#8E8E93] hover:text-white text-xs"
+            aria-label="Очистити пошук"
+          >
+            ✕
+          </button>
+          <button
+            type="button"
+            onclick="triggerSearchFocus()"
+            class="px-3.5 bg-[#242424] border-l border-[#2B2B2B] flex items-center justify-center text-white"
+            aria-label="Пошук"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Prominent White Chamfered Call Button -->
+        <a
+          href="tel:+380934857295"
+          class="chamfer-btn w-11 shrink-0 bg-white text-[#111111] hover:bg-neutral-200 flex items-center justify-center transition-colors"
+          aria-label="Подзвонити 093 485 72 95"
+          title="Подзвонити: 093 485 72 95"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="max-w-xl mx-auto px-4 pt-3.5">
+
+    <!-- Dynamic Breadcrumbs Bar (Matches Screenshot 9 & 12) -->
+    <nav id="breadcrumbsBar" class="flex items-center gap-1.5 text-[12px] text-[#8E8E93] overflow-x-auto no-scrollbar whitespace-nowrap pb-3" aria-label="Хлібні крихти">
+      <!-- Populated dynamically via JS -->
+    </nav>
+
+    <!-- Instant Live Search Dropdown / Results Panel -->
+    <section id="searchResultsSection" class="hidden space-y-3 pb-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white">Результати пошуку</h2>
+        <button onclick="clearSearch()" class="text-xs text-[#8E8E93] hover:text-white underline">Закрити</button>
+      </div>
+      <div id="searchResultsGrid" class="grid grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: ГОЛОВНА / КАТЕГОРІЇ БРЕНДІВ (Like Screenshot 12)            -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="app-view active space-y-6">
+      <div>
+        <h1 class="text-[22px] font-extrabold tracking-tight text-white">Ремонт</h1>
+        <p class="text-[13px] text-[#8E8E93] mt-0.5">Оберіть бренд смартфона для перегляду базових послуг</p>
+      </div>
+
+      <!-- 2x2 Brand Cards Grid with Clean Monochrome Vector Device Icons -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Brand 1: Apple -->
+        <button onclick="selectBrand('apple')" class="rift-card rift-card-hover rounded-2xl p-4 flex flex-col items-center justify-between text-center gap-3">
+          <div class="w-full h-24 rounded-xl flex items-center justify-center overflow-hidden bg-transparent"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=700&q=85" alt="Apple iPhone" loading="lazy" class="w-full h-full object-contain rounded-xl opacity-100 mix-blend-screen" /></div>
+          <span class="text-[14px] font-bold text-white">Ремонт Apple</span>
+        </button>
+
+        <!-- Brand 2: Samsung -->
+        <button onclick="selectBrand('samsung')" class="rift-card rift-card-hover rounded-2xl p-4 flex flex-col items-center justify-between text-center gap-3">
+          <div class="w-full h-24 rounded-xl flex items-center justify-center overflow-hidden bg-transparent"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=700&q=85" alt="Samsung Galaxy" loading="lazy" class="w-full h-full object-contain rounded-xl opacity-100 mix-blend-screen" /></div>
+          <span class="text-[14px] font-bold text-white">Ремонт Samsung</span>
+        </button>
+
+        <!-- Brand 3: Xiaomi / POCO -->
+        <button onclick="selectBrand('xiaomi')" class="rift-card rift-card-hover rounded-2xl p-4 flex flex-col items-center justify-between text-center gap-3">
+          <div class="w-full h-24 rounded-xl flex items-center justify-center overflow-hidden bg-transparent"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=85" alt="Xiaomi smartphone" loading="lazy" class="w-full h-full object-contain rounded-xl opacity-100 mix-blend-screen" /></div>
+          <span class="text-[14px] font-bold text-white">Ремонт Xiaomi</span>
+        </button>
+
+        <!-- Brand 4: Google Pixel -->
+        <button onclick="selectBrand('pixel')" class="rift-card rift-card-hover rounded-2xl p-4 flex flex-col items-center justify-between text-center gap-3">
+          <div class="w-full h-24 rounded-xl flex items-center justify-center overflow-hidden bg-transparent"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=700&q=85" alt="Google Pixel smartphone" loading="lazy" class="w-full h-full object-contain rounded-xl opacity-100 mix-blend-screen" /></div>
+          <span class="text-[14px] font-bold text-white">Ремонт Pixel</span>
+        </button>
+      </div>
+
+      <!-- Clean Expandable Info Accordions (Matches Screenshot 13 layout) -->
+      <div class="space-y-2.5 pt-1">
+        <div class="rift-card rounded-2xl overflow-hidden">
+          <button type="button" class="acc-btn w-full px-4 py-3.5 flex items-center justify-between text-left">
+            <span class="text-[14px] font-bold text-white">Як відбувається ремонт у RIFT</span>
+            <span class="acc-plus text-lg font-medium text-[#8E8E93] leading-none">+</span>
+          </button>
+          <div class="acc-content hidden px-4 pb-4 pt-1 text-[13px] text-[#B0B0B5] leading-relaxed border-t border-[#252525] space-y-2">
+            <p>1. Ви обираєте модель або пишете нам у Telegram <strong class="text-white">@rift_eraser</strong> чи телефонуєте <strong class="text-white">093 485 72 95</strong>.</p>
+            <p>2. Майстер проводить діагностику та погоджує з вами точну вартість і терміни до початку будь-яких робіт.</p>
+            <p>3. Після заміни комплектуючої перевіряємо всі функції пристрою та видаємо або відправляємо Новою Поштою.</p>
+          </div>
+        </div>
+
+        <div class="rift-card rounded-2xl overflow-hidden">
+          <button type="button" class="acc-btn w-full px-4 py-3.5 flex items-center justify-between text-left">
+            <span class="text-[14px] font-bold text-white">Доставка Новою Поштою по Україні</span>
+            <span class="acc-plus text-lg font-medium text-[#8E8E93] leading-none">+</span>
+          </button>
+          <div class="acc-content hidden px-4 pb-4 pt-1 text-[13px] text-[#B0B0B5] leading-relaxed border-t border-[#252525] space-y-2">
+            <p>Приймаємо смартфони на ремонт з будь-якого міста України через відділення або поштомат Нової Пошти.</p>
+            <p>Оплата здійснюється після ремонту та відеозвіту перевірки пристрою (накладений платіж або переказ на рахунок).</p>
+          </div>
+        </div>
+
+        <div class="rift-card rounded-2xl overflow-hidden">
+          <button type="button" class="acc-btn w-full px-4 py-3.5 flex items-center justify-between text-left">
+            <span class="text-[14px] font-bold text-white">Інші моделі та складні випадки</span>
+            <span class="acc-plus text-lg font-medium text-[#8E8E93] leading-none">+</span>
+          </button>
+          <div class="acc-content hidden px-4 pb-4 pt-1 text-[13px] text-[#B0B0B5] leading-relaxed border-t border-[#252525]">
+            <p>Якщо вашої моделі немає у списку (OnePlus, Motorola, Nothing, Realme тощо) — напишіть модель майстру в <a href="https://t.me/rift_eraser" target="_blank" class="text-white underline">@rift_eraser</a>, уточнимо наявність запчастини та терміни.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Contact Card (Matches Screenshot 10 & 13 "Для зв'язку та питань") -->
+      <div class="rift-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-[16px] font-extrabold text-white">Для зв'язку та питань</h2>
+
+        <div class="space-y-3">
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Консультація та запис до майстра</div>
+            <div class="flex items-center gap-2.5 mt-1">
+              <a href="tel:+380934857295" class="text-[16px] font-extrabold text-white tabular-nums flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>093 485 72 95</span>
+              </a>
+              <button onclick="copyToClipboard('093 485 72 95', 'Номер скопійовано')" class="p-1.5 rounded-lg bg-[#222222] hover:bg-white hover:text-black text-[#8E8E93] transition-colors" aria-label="Копіювати номер">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Графік роботи</div>
+            <div class="text-[14px] font-bold text-white mt-0.5 flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Пн – Нд: 09:00 – 20:00</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Сайт та соцмережі</div>
+            <div class="flex items-center gap-2.5 mt-0.5">
+              <span class="text-[14px] font-bold text-white tracking-wide">RIFT-ERASER.OD.UA</span>
+              <span class="text-[#444]">•</span>
+              <span class="text-[13px] font-semibold text-[#B0B0B5]">@rift_eraser</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stacked Action Buttons (Exact layout from Screenshot 10) -->
+        <div class="space-y-2 pt-1">
+          <a href="https://t.me/rift_eraser" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-7 h-7 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white">Telegram (@rift_eraser)</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@rift_eraser" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-7 h-7 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white">TikTok (@rift_eraser)</span>
+          </a>
+          <a href="https://www.instagram.com/rift_eraser/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] flex items-center gap-3 transition-colors" aria-label="Instagram @rift_eraser">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span class="text-[14px] font-bold text-white">Instagram (@rift_eraser)</span>
+          </a>
+
+          <a href="tel:+380934857295" class="w-full py-3 px-4 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-7 h-7 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white tabular-nums">093 485 72 95</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: ВСІ МОДЕЛІ БРЕНДУ (Exact 2-column pill grid from Screen 7)  -->
+    <!-- =================================================================== -->
+    <section id="view-models" class="app-view space-y-5">
+      <div class="rift-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="text-center">
+          <h1 id="modelsPageTitle" class="text-[20px] font-extrabold text-white">Всі моделі</h1>
+          <p class="text-[12px] text-[#8E8E93] mt-1">Оберіть модель смартфона</p>
+        </div>
+
+        <!-- 2-Column Model Pill Buttons (Exact layout from Screenshot 7) -->
+        <div id="modelsGrid" class="grid grid-cols-2 gap-2.5"></div>
+
+        <!-- Custom unlisted model button -->
+        <div class="pt-1">
+          <button
+            onclick="openConsultSheet('Інша модель', 'Уточнення вартості ремонту')"
+            class="w-full py-3.5 px-4 rounded-xl bg-white text-[#111111] hover:bg-neutral-200 font-bold text-[13px] transition-colors"
+          >
+            Моєї моделі немає у списку — запитати майстра
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: СТОРІНКА РЕМОНТУ МОДЕЛІ (Exact layout from Screens 6, 8, 9) -->
+    <!-- =================================================================== -->
+    <section id="view-model-detail" class="app-view space-y-6">
+      <!-- Top Summary Card (Matches Screenshot 9) -->
+      <div class="space-y-3">
+        <h1 id="detailModelHeading" class="text-[22px] font-extrabold tracking-tight text-white">
+          Ремонт iPhone 15 Pro Max
+        </h1>
+
+        <div class="rift-card rounded-2xl p-3.5 space-y-3">
+          <!-- 2x2 Feature Mini-Blocks -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-[#141414] border border-[#242424] rounded-xl p-3 flex items-center gap-2.5">
+              <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <div>
+                <div class="text-[12px] font-bold text-white leading-tight">Діагностика</div>
+                <div class="text-[11px] text-[#8E8E93] leading-tight mt-0.5">перед ремонтом</div>
+              </div>
+            </div>
+
+            <div class="bg-[#141414] border border-[#242424] rounded-xl p-3 flex items-center gap-2.5">
+              <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div>
+                <div class="text-[12px] font-bold text-white leading-tight">Модульно</div>
+                <div class="text-[11px] text-[#8E8E93] leading-tight mt-0.5">від 40 хвилин</div>
+              </div>
+            </div>
+
+            <div class="bg-[#141414] border border-[#242424] rounded-xl p-3 flex items-center gap-2.5">
+              <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </span>
+              <div>
+                <div class="text-[12px] font-bold text-white leading-tight">Запчастини</div>
+                <div class="text-[11px] text-[#8E8E93] leading-tight mt-0.5">перевірена якість</div>
+              </div>
+            </div>
+
+            <div class="bg-[#141414] border border-[#242424] rounded-xl p-3 flex items-center gap-2.5">
+              <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+              <div>
+                <div class="text-[12px] font-bold text-white leading-tight">Гарантія</div>
+                <div class="text-[11px] text-[#8E8E93] leading-tight mt-0.5">на всі роботи</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-width Phone CTA Bar inside card (Matches Screenshot 9) -->
+          <a href="tel:+380934857295" class="w-full py-3 px-4 rounded-xl bg-[#141414] hover:bg-[#222222] border border-[#2B2B2B] flex items-center justify-center gap-2.5 transition-colors">
+            <span class="chamfer-tag w-7 h-7 bg-white text-[#111111] flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            </span>
+            <span class="text-[15px] font-extrabold text-white tabular-nums">093 485 72 95</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services List Section (Matches Screenshot 8, NO hardcoded prices!) -->
+      <div class="space-y-3">
+        <div class="text-center space-y-1">
+          <h2 id="detailServicesHeading" class="text-[19px] font-extrabold text-white">
+            Послуги з ремонту iPhone 15 Pro Max
+          </h2>
+          <p class="text-[12px] text-[#8E8E93]">
+            Точна вартість та наявність комплектуючої узгоджується з майстром
+          </p>
+        </div>
+
+        <!-- Category Quick Filter Bar -->
+        <div class="w-full py-2.5 px-4 rounded-xl bg-[#222222] border border-[#323232] text-center text-[13px] font-bold text-white">
+          Базовий та модульний ремонт
+        </div>
+
+        <!-- Service Items Container (Rendered dynamically for selected model) -->
+        <div id="modelServicesList" class="rift-card rounded-2xl divide-y divide-[#252525] overflow-hidden"></div>
+      </div>
+
+      <!-- Step-by-Step Block: "Як відбувається Ремонт [Model] у RIFT" (Matches Screenshot 6) -->
+      <div class="space-y-4 pt-2">
+        <div class="text-center space-y-2 px-1">
+          <h2 id="detailStepsHeading" class="text-[20px] font-extrabold tracking-tight text-white leading-snug">
+            Як відбувається Ремонт iPhone 15 Pro Max у «RIFT»
+          </h2>
+          <p class="text-[13px] text-[#9A9AA0] leading-relaxed">
+            Перед початком робіт майстер проводить діагностику пристрою, погоджує з вами вартість і терміни, а після ремонту перевіряє його основні функції.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Step 01 -->
+          <div class="rift-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-[#111111] font-extrabold text-[13px] flex items-center justify-center shrink-0">
+              01
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-[15px] font-bold text-white">Звернення до майстерні</h3>
+              <p id="step1Text" class="text-[13px] text-[#9A9AA0] leading-relaxed">
+                Ви звертаєтесь до нас за консультацією у Telegram @rift_eraser або за телефоном 093 485 72 95. Уточнюємо несправність та спосіб передачі пристрою.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="rift-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-[#111111] font-extrabold text-[13px] flex items-center justify-center shrink-0">
+              02
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-[15px] font-bold text-white">Діагностика та погодження</h3>
+              <p class="text-[13px] text-[#9A9AA0] leading-relaxed">
+                Майстер перевіряє пристрій, визначає точну причину несправності та погоджує з вами фінальну вартість і терміни виконання ремонту.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="rift-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-[#111111] font-extrabold text-[13px] flex items-center justify-center shrink-0">
+              03
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-[15px] font-bold text-white">Модульний ремонт</h3>
+              <p class="text-[13px] text-[#9A9AA0] leading-relaxed">
+                Виконуємо заміну дисплея, акумулятора, задньої кришки, роз'єму або шлейфів із відновленням заводської проклейки.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="rift-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-[#111111] font-extrabold text-[13px] flex items-center justify-center shrink-0">
+              04
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-[15px] font-bold text-white">Перевірка та видача</h3>
+              <p class="text-[13px] text-[#9A9AA0] leading-relaxed">
+                Тестуємо всі основні функції смартфона після збірки та передаємо вам особисто або відправляємо Новою Поштою.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: МЕНЮ / БІЛЬШЕ (Exact layout from Screenshots 10 & 11)       -->
+    <!-- =================================================================== -->
+    <section id="view-more" class="app-view space-y-6">
+      <!-- Top Big CTA Button (Matches Screenshot 11 "Відкрити каталог") -->
+      <button onclick="goHome()" class="w-full py-3.5 px-4 rounded-xl bg-white text-[#111111] hover:bg-neutral-200 font-extrabold text-[14px] flex items-center justify-center gap-2 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Обрати модель для ремонту</span>
+      </button>
+
+      <!-- Clean Vertical Menu Links (Matches Screenshot 11) -->
+      <div class="divide-y divide-[#222222] border-y border-[#222222]">
+        <button onclick="goHome()" class="w-full py-3.5 text-left text-[15px] font-bold text-white hover:text-neutral-300 flex items-center justify-between">
+          <span>Всі бренди смартфонів</span>
+          <span class="text-[#8E8E93]">→</span>
+        </button>
+        <button onclick="selectBrand('apple')" class="w-full py-3.5 text-left text-[15px] font-bold text-white hover:text-neutral-300 flex items-center justify-between">
+          <span>Ремонт Apple iPhone</span>
+          <span class="text-[#8E8E93]">→</span>
+        </button>
+        <button onclick="selectBrand('samsung')" class="w-full py-3.5 text-left text-[15px] font-bold text-white hover:text-neutral-300 flex items-center justify-between">
+          <span>Ремонт Samsung Galaxy</span>
+          <span class="text-[#8E8E93]">→</span>
+        </button>
+        <button onclick="selectBrand('xiaomi')" class="w-full py-3.5 text-left text-[15px] font-bold text-white hover:text-neutral-300 flex items-center justify-between">
+          <span>Ремонт Xiaomi / POCO</span>
+          <span class="text-[#8E8E93]">→</span>
+        </button>
+        <button onclick="openConsultSheet('Консультація', 'Доставка Новою Поштою')" class="w-full py-3.5 text-left text-[15px] font-bold text-white hover:text-neutral-300 flex items-center justify-between">
+          <span>Відправка Новою Поштою</span>
+          <span class="text-[#8E8E93]">→</span>
+        </button>
+      </div>
+
+      <!-- Contact Block & Business Card QR (Matches Screenshot 10) -->
+      <div class="space-y-4">
+        <h2 class="text-[16px] font-extrabold text-white">Для зв'язку та питань</h2>
+
+        <div class="space-y-3">
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Консультація</div>
+            <div class="flex items-center gap-2.5 mt-1">
+              <a href="tel:+380934857295" class="text-[16px] font-extrabold text-white tabular-nums flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>093 485 72 95</span>
+              </a>
+              <button onclick="copyToClipboard('093 485 72 95', 'Номер скопійовано')" class="p-1.5 rounded-lg bg-[#1D1D1D] hover:bg-white hover:text-black text-[#8E8E93] transition-colors" aria-label="Копіювати номер">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Графік роботи</div>
+            <div class="text-[14px] font-bold text-white mt-0.5 flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Пн – Нд: 09:00 – 20:00</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Офіційний домен</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="text-[14px] font-bold text-white">RIFT-ERASER.OD.UA</span>
+              <button onclick="copyToClipboard('RIFT-ERASER.OD.UA', 'Домен скопійовано')" class="p-1.5 rounded-lg bg-[#1D1D1D] hover:bg-white hover:text-black text-[#8E8E93] transition-colors" aria-label="Копіювати сайт">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Width Action Rows -->
+        <div class="space-y-2.5">
+          <a href="https://t.me/rift_eraser" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#191919] hover:bg-[#222222] border border-[#2B2B2B] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white">Telegram</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@rift_eraser" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#191919] hover:bg-[#222222] border border-[#2B2B2B] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white">TikTok</span>
+          </a>
+          <a href="https://www.instagram.com/rift_eraser/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#191919] hover:bg-[#222222] border border-[#2B2B2B] flex items-center gap-3 transition-colors" aria-label="Instagram @rift_eraser">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span class="text-[14px] font-bold text-white">Instagram (@rift_eraser)</span>
+          </a>
+
+          <a href="tel:+380934857295" class="w-full py-3 px-4 rounded-xl bg-[#191919] hover:bg-[#222222] border border-[#2B2B2B] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white tabular-nums">093 485 72 95</span>
+          </a>
+        </div>
+
+        <!-- Business Card QR Code Footer Box -->
+        <div class="rift-card rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-[13px] font-extrabold text-white tracking-wider uppercase">RIFT • RIFT-ERASER.OD.UA</div>
+            <p class="text-[12px] text-[#8E8E93] leading-relaxed">
+              Електронна візитка сервісу. Відскануйте QR або поділіться посиланням.
+            </p>
+          </div>
+          <div class="shrink-0 flex flex-col items-center">
+            <svg class="w-20 h-20 text-white" viewBox="0 0 100 100" fill="currentColor">
+              <path d="M4 4h26v26H4V4zm4 4v18h18V8H8zm4 4h10v10H12V12z"/>
+              <path d="M70 4h26v26H70V4zm4 4v18h18V8H74zm4 4h10v10H78V12z"/>
+              <path d="M4 70h26v26H4V70zm4 4v18h18V74H8zm4 4h10v10H12V78z"/>
+              <rect x="36" y="4" width="6" height="6"/><rect x="48" y="4" width="10" height="6"/><rect x="62" y="10" width="4" height="8"/>
+              <rect x="36" y="16" width="8" height="6"/><rect x="52" y="16" width="6" height="10"/><rect x="40" y="28" width="12" height="6"/>
+              <rect x="4" y="36" width="8" height="6"/><rect x="18" y="36" width="10" height="8"/><rect x="4" y="48" width="6" height="10"/>
+              <rect x="70" y="36" width="10" height="6"/><rect x="86" y="36" width="10" height="8"/><rect x="74" y="48" width="8" height="8"/>
+              <rect x="36" y="66" width="8" height="6"/><rect x="50" y="66" width="12" height="6"/><rect x="40" y="78" width="6" height="10"/>
+              <rect x="72" y="72" width="10" height="10"/><rect x="86" y="70" width="10" height="6"/><rect x="84" y="82" width="12" height="14"/>
+              <text x="50" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="currentColor">RIFT</text>
+            </svg>
+            <span class="text-[8px] font-bold tracking-[0.12em] uppercase text-white mt-1">СКАНУЙ НА САЙТ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FIXED BOTTOM TAB BAR (Exact Mobile Nav) ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#141414]/95 backdrop-blur-lg border-t border-[#262626]" aria-label="Нижня навігація">
+    <div class="max-w-xl mx-auto grid grid-cols-4 h-16 px-2">
+      <button data-tab="home" onclick="goHome()" class="tab-btn flex flex-col items-center justify-center gap-1 text-white">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="text-[11px] font-semibold">Головна</span>
+      </button>
+
+      <button data-tab="models" onclick="openModelsTab()" class="tab-btn flex flex-col items-center justify-center gap-1 text-[#8E8E93] hover:text-white">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span class="text-[11px] font-semibold">Моделі</span>
+      </button>
+
+      <button data-tab="chat" onclick="openConsultSheet(state.modelName || 'Не обрано', 'Консультація з майстром')" class="tab-btn flex flex-col items-center justify-center gap-1 text-[#8E8E93] hover:text-white">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="text-[11px] font-semibold">Чат</span>
+      </button>
+
+      <button data-tab="more" onclick="openMoreTab()" class="tab-btn flex flex-col items-center justify-center gap-1 text-[#8E8E93] hover:text-white">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="text-[11px] font-semibold">Більше</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== CONSULTATION BOTTOM SHEET MODAL ==================== -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="sheetHeading">
+    <div class="w-full max-w-xl bg-[#161616] border-t sm:border border-[#2E2E2E] rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#8E8E93]">Погодження з майстром RIFT</span>
+          <h3 id="sheetHeading" class="text-[17px] font-extrabold text-white mt-0.5">Уточнити вартість та терміни</h3>
+        </div>
+        <button onclick="closeConsultSheet()" class="w-8 h-8 rounded-full bg-[#242424] text-white flex items-center justify-center text-xs" aria-label="Закрити">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold text-[#8E8E93] mb-1" for="sheetModelInput">Модель пристрою</label>
+          <input id="sheetModelInput" type="text" placeholder="Вкажіть модель (напр. iPhone 14 Pro)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[13px] text-white placeholder-[#666] focus:outline-none focus:border-white" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-[#8E8E93] mb-1" for="sheetServiceInput">Несправність або потрібна послуга</label>
+          <input id="sheetServiceInput" type="text" placeholder="Напр. Заміна задньої кришки / дисплея / АКБ" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[13px] text-white placeholder-[#666] focus:outline-none focus:border-white" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-[#8E8E93] mb-1" for="sheetDeliverySelect">Спосіб передачі</label>
+          <select id="sheetDeliverySelect" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[13px] text-white focus:outline-none focus:border-white">
+            <option value="Нова Пошта (по Україні)">Нова Пошта (по Україні)</option>
+            <option value="Особисто майстру">Особисто майстру</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button onclick="sendConsultToTelegram()" class="w-full py-3.5 px-4 rounded-xl bg-white text-[#111111] hover:bg-neutral-200 font-extrabold text-[13px] flex items-center justify-center gap-2 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+          <span>Написати майстру в Telegram (@rift_eraser)</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <a href="tel:+380934857295" class="py-3 px-3 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] text-white font-bold text-[12px] text-center tabular-nums">
+            Подзвонити: 093 485 72 95
+          </a>
+          <button onclick="copyConsultText()" class="py-3 px-3 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] text-white font-bold text-[12px]">
+            Скопіювати текст
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastMsg" class="px-4 py-2 rounded-xl bg-white text-[#111111] font-bold text-xs shadow-xl">
+      Скопійовано
+    </div>
+  </div>
+
+  <!-- ==================== SPA NAVIGATION & DATA LOGIC ==================== -->
+  <script>
+    // Brand & Models Directory (No hardcoded prices!)
+    const BRANDS_CATALOG = {
+      apple: {
+        id: 'apple',
+        name: 'Apple',
+        title: 'Ремонт Apple',
+        modelsTitle: 'Всі моделі iPhone',
+        models: [
+          'iPhone 16 Pro Max', 'iPhone 16 Pro',
+          'iPhone 16 Plus', 'iPhone 16',
+          'iPhone 15 Pro Max', 'iPhone 15 Pro',
+          'iPhone 15 Plus', 'iPhone 15',
+          'iPhone 14 Pro Max', 'iPhone 14 Pro',
+          'iPhone 14 Plus', 'iPhone 14',
+          'iPhone 13 Pro Max', 'iPhone 13 Pro',
+          'iPhone 13', 'iPhone 13 mini',
+          'iPhone 12 Pro Max', 'iPhone 12 Pro',
+          'iPhone 12', 'iPhone 11 Pro Max',
+          'iPhone 11 Pro', 'iPhone 11'
+        ]
+      },
+      samsung: {
+        id: 'samsung',
+        name: 'Samsung',
+        title: 'Ремонт Samsung',
+        modelsTitle: 'Всі моделі Samsung',
+        models: [
+          'Galaxy S25 Ultra', 'Galaxy S24 Ultra',
+          'Galaxy S24+', 'Galaxy S24',
+          'Galaxy S23 Ultra', 'Galaxy S23',
+          'Galaxy S22 Ultra', 'Galaxy S21 FE',
+          'Galaxy A55', 'Galaxy A54',
+          'Galaxy A35', 'Galaxy A34',
+          'Galaxy A24', 'Galaxy A15'
+        ]
+      },
+      xiaomi: {
+        id: 'xiaomi',
+        name: 'Xiaomi',
+        title: 'Ремонт Xiaomi',
+        modelsTitle: 'Всі моделі Xiaomi / POCO',
+        models: [
+          'Xiaomi 14 Ultra', 'Xiaomi 14',
+          'Xiaomi 13T Pro', 'Xiaomi 13T',
+          'Redmi Note 13 Pro+', 'Redmi Note 13 Pro',
+          'Redmi Note 13', 'Redmi Note 12 Pro',
+          'Redmi Note 12', 'Redmi Note 11',
+          'POCO X6 Pro', 'POCO X6',
+          'POCO F6', 'POCO F5'
+        ]
+      },
+      pixel: {
+        id: 'pixel',
+        name: 'Pixel',
+        title: 'Ремонт Pixel',
+        modelsTitle: 'Всі моделі Google Pixel',
+        models: [
+          'Pixel 9 Pro XL', 'Pixel 9 Pro',
+          'Pixel 9', 'Pixel 8 Pro',
+          'Pixel 8', 'Pixel 8a',
+          'Pixel 7 Pro', 'Pixel 7',
+          'Pixel 7a', 'Pixel 6 Pro',
+          'Pixel 6', 'Pixel 6a'
+        ]
+      }
+    };
+
+    // Basic & Modular Repair Services (Prices & exact terms agreed directly with the master)
+    const BASIC_REPAIR_SERVICES = [
+      {
+        title: 'Заміна дисплейного модуля',
+        note: 'Оригінал або якісний аналог на вибір',
+        priceLabel: 'Уточнюйте',
+        termLabel: 'від 45 хв'
+      },
+      {
+        title: 'Заміна акумулятора (АКБ)',
+        note: 'Нова батарея з перевіркою ємності',
+        priceLabel: 'Уточнюйте',
+        termLabel: 'від 40 хв'
+      },
+      {
+        title: 'Заміна задньої кришки / корпусу',
+        note: 'Акуратна заміна без пошкодження шлейфів',
+        priceLabel: 'Уточнюйте',
+        termLabel: 'від 1.5 год'
+      },
+      {
+        title: 'Заміна роз’єму зарядки (нижній шлейф)',
+        note: 'Відновлення стабільної зарядки та мікрофона',
+        priceLabel: 'Уточнюйте',
+        termLabel: 'від 45 хв'
+      },
+      {
+        title: 'Заміна скла камери або модуля камери',
+        note: 'Чиста лінза без пилу та засвітів',
+        priceLabel: 'Уточнюйте',
+        termLabel: 'від 40 хв'
+      },
+      {
+        title: 'Заміна слухового або поліфонічного динаміка',
+        note: 'Відновлення гучності та чистоти звуку',
+        priceLabel: 'Уточнюйте',
+        termLabel: 'від 40 хв'
+      },
+      {
+        title: 'Чистка динаміків, мікрофона та роз’єму',
+        note: 'Безпечне очищення сіток від пилу та бруду',
+        priceLabel: 'Уточнюйте',
+        termLabel: 'від 25 хв'
+      },
+      {
+        title: 'Діагностика після падіння або потрапляння вологи',
+        note: 'Огляд плати та погодження подальших робіт',
+        priceLabel: 'Уточнюйте',
+        termLabel: 'Уточнюється'
+      }
+    ];
+
+    /*
+      RIFT AUTO PRICE ENGINE — без бази даних і Supabase.
+      Курс USD оновлюється з відкритого API НБУ.
+      Ринкові базові ціни деталей задаються у USD в RIFT_PARTS_MARKET.
+      Щоб відобразити зміну прайсу постачальників, достатньо оновити ці базові значення.
+      Без API постачальника сайт не може достовірно відстежувати ціни деталей у реальному часі.
+    */
+    let RIFT_USD_RATE = 41.5; // резервний курс, якщо API тимчасово недоступний
+    let RIFT_RATE_UPDATED_AT = null;
+    const RIFT_MARKET_FACTOR = 1.00; // загальний коефіцієнт ринкової вартості деталей
+    const RIFT_LABOR_UAH = {
+      display: 650, battery: 450, back: 600, charge: 500,
+      camera: 450, speaker: 400, cleaning: 300, diagnosis: 250
+    };
+    // Орієнтовна середня закупівельна ціна деталей у USD за класом пристрою.
+    // Це стартовий ринковий орієнтир, не котирування конкретного постачальника.
+    const RIFT_PARTS_MARKET = {
+      apple: { display: { old: 24, mid: 43, new: 75, pro: 105 }, battery: { old: 8, mid: 12, new: 18, pro: 22 }, back: { old: 8, mid: 13, new: 22, pro: 28 }, charge: { old: 7, mid: 11, new: 16, pro: 20 }, camera: { old: 10, mid: 22, new: 38, pro: 55 }, speaker: { old: 5, mid: 8, new: 12, pro: 15 } },
+      samsung: { display: { old: 30, mid: 55, new: 95, pro: 125 }, battery: { old: 8, mid: 13, new: 18, pro: 22 }, back: { old: 7, mid: 12, new: 18, pro: 22 }, charge: { old: 7, mid: 12, new: 17, pro: 20 }, camera: { old: 10, mid: 22, new: 35, pro: 50 }, speaker: { old: 5, mid: 8, new: 12, pro: 15 } },
+      xiaomi: { display: { old: 18, mid: 32, new: 48, pro: 62 }, battery: { old: 7, mid: 10, new: 14, pro: 17 }, back: { old: 5, mid: 8, new: 12, pro: 15 }, charge: { old: 5, mid: 8, new: 12, pro: 15 }, camera: { old: 8, mid: 15, new: 24, pro: 32 }, speaker: { old: 4, mid: 6, new: 9, pro: 12 } },
+      pixel: { display: { old: 35, mid: 58, new: 85, pro: 110 }, battery: { old: 10, mid: 14, new: 19, pro: 22 }, back: { old: 8, mid: 12, new: 18, pro: 22 }, charge: { old: 8, mid: 12, new: 16, pro: 20 }, camera: { old: 12, mid: 22, new: 35, pro: 48 }, speaker: { old: 6, mid: 9, new: 13, pro: 16 } }
+    };
+
+    function getModelTier(modelName) {
+      const m = modelName.toLowerCase();
+      const n = (m.match(/\d+/g) || []).map(Number)[0] || 10;
+      if (/pro max|ultra|fold|pro xl/.test(m)) return 'pro';
+      if (/pro/.test(m) || n >= 15) return 'new';
+      if (n >= 12) return 'mid';
+      return 'old';
+    }
+
+    function getServiceKey(title) {
+      const t = title.toLowerCase();
+      if (t.includes('дисплей')) return 'display';
+      if (t.includes('акумулятор')) return 'battery';
+      if (t.includes('задньої кришки') || t.includes('корпусу')) return 'back';
+      if (t.includes('роз’єму') || t.includes('зарядки')) return 'charge';
+      if (t.includes('камер')) return 'camera';
+      if (t.includes('динамік')) return 'speaker';
+      if (t.includes('чистка')) return 'cleaning';
+      return 'diagnosis';
+    }
+
+    function estimateRiftPrice(brandId, modelName, serviceTitle) {
+      const key = getServiceKey(serviceTitle);
+      if (key === 'cleaning' || key === 'diagnosis') return RIFT_LABOR_UAH[key];
+      const brand = RIFT_PARTS_MARKET[brandId] || RIFT_PARTS_MARKET.apple;
+      const tier = getModelTier(modelName);
+      const partUSD = (brand[key] && brand[key][tier]) || 15;
+      // Деталь + робота + запас на гарантійні ризики та операційні витрати.
+      const partUAH = partUSD * RIFT_USD_RATE * RIFT_MARKET_FACTOR;
+      const total = (partUAH * 1.35) + (RIFT_LABOR_UAH[key] || 450);
+      return Math.ceil(total / 50) * 50;
+    }
+
+    function formatRiftPrice(brandId, modelName, serviceTitle) {
+      const price = estimateRiftPrice(brandId, modelName, serviceTitle);
+      return `від ${new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 0 }).format(price)} ₴`;
+    }
+
+    async function updateRiftExchangeRate() {
+      try {
+        const response = await fetch('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('NBU rate unavailable');
+        const data = await response.json();
+        const rate = Number(data?.[0]?.rate);
+        if (Number.isFinite(rate) && rate > 0) {
+          RIFT_USD_RATE = rate;
+          RIFT_RATE_UPDATED_AT = new Date();
+          if (state.view === 'model-detail') selectModel(state.brandId, state.modelName, false);
+        }
+      } catch (error) {
+        console.warn('[RIFT] Використовується резервний курс USD:', RIFT_USD_RATE);
+      }
+    }
+
+    // Current Navigation State
+    const state = {
+      view: 'home', // 'home' | 'models' | 'model-detail' | 'more'
+      brandId: 'apple',
+      modelName: 'iPhone 15 Pro Max'
+    };
+
+    // Switch Active View & Update Breadcrumbs + Bottom Tab Highlight
+    function setView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll('.app-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
+
+      // Update Bottom Tabs
+      const activeTab = viewName === 'home' ? 'home' : (viewName === 'more' ? 'more' : 'models');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === activeTab) {
+          btn.classList.add('text-white');
+          btn.classList.remove('text-[#8E8E93]');
+        } else {
+          btn.classList.remove('text-white');
+          btn.classList.add('text-[#8E8E93]');
+        }
+      });
+
+      renderBreadcrumbs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render Breadcrumbs exactly like the reference screenshots
+    function renderBreadcrumbs() {
+      const bar = document.getElementById('breadcrumbsBar');
+      if (!bar) return;
+
+      const homeIcon = `<svg class="w-3.5 h-3.5 inline-block -mt-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>`;
+      let parts = [
+        `<button onclick="goHome()" class="hover:text-white transition-colors" aria-label="Головна">${homeIcon}</button>`,
+        `<span class="text-[#4A4A4A]">/</span>`,
+        `<button onclick="goHome()" class="${state.view === 'home' ? 'text-white font-bold' : 'hover:text-white'}">Ремонт</button>`
+      ];
+
+      if (state.view === 'models' || state.view === 'model-detail') {
+        const brand = BRANDS_CATALOG[state.brandId];
+        parts.push(`<span class="text-[#4A4A4A]">/</span>`);
+        parts.push(`<button onclick="selectBrand('${brand.id}')" class="${state.view === 'models' ? 'text-white font-bold' : 'hover:text-white'}">${brand.title}</button>`);
+      }
+
+      if (state.view === 'model-detail') {
+        parts.push(`<span class="text-[#4A4A4A]">/</span>`);
+        parts.push(`<span class="text-white font-bold">Ремонт ${state.modelName}</span>`);
+      }
+
+      if (state.view === 'more') {
+        parts = [
+          `<button onclick="goHome()" class="hover:text-white transition-colors">${homeIcon}</button>`,
+          `<span class="text-[#4A4A4A]">/</span>`,
+          `<span class="text-white font-bold">Контакти та інформація</span>`
+        ];
+      }
+
+      bar.innerHTML = parts.join('');
+    }
+
+    function goHome() {
+      clearSearch();
+      setView('home');
+    }
+
+    function openModelsTab() {
+      clearSearch();
+      selectBrand(state.brandId || 'apple');
+    }
+
+    function openMoreTab() {
+      clearSearch();
+      setView('more');
+    }
+
+    // Step 1 -> Step 2: Select Brand and render 2-column model buttons
+    function selectBrand(brandId) {
+      const brand = BRANDS_CATALOG[brandId] || BRANDS_CATALOG.apple;
+      state.brandId = brand.id;
+
+      document.getElementById('modelsPageTitle').textContent = brand.modelsTitle;
+      const grid = document.getElementById('modelsGrid');
+
+      grid.innerHTML = brand.models.map(model => `
+        <button
+          onclick="selectModel('${brand.id}', '${model.replace(/'/g, "\\'")}')"
+          class="py-3.5 px-3 rounded-xl bg-[#222222] hover:bg-white hover:text-[#111111] border border-[#2E2E2E] text-[13px] font-bold text-white text-center transition-colors leading-snug"
+        >
+          ${model}
+        </button>
+      `).join('');
+
+      setView('models');
+    }
+
+    // Step 2 -> Step 3: Select Model and render Service Cards + 01-04 Steps
+    function selectModel(brandId, modelName, changeView = true) {
+      state.brandId = brandId;
+      state.modelName = modelName;
+
+      document.getElementById('detailModelHeading').textContent = `Ремонт ${modelName}`;
+      document.getElementById('detailServicesHeading').textContent = `Послуги з ремонту ${modelName}`;
+      document.getElementById('detailStepsHeading').textContent = `Як відбувається Ремонт ${modelName} у «RIFT»`;
+      document.getElementById('step1Text').textContent = `Ви звертаєтесь до нас за консультацією щодо ${modelName} у Telegram @rift_eraser або за номером 093 485 72 95. Уточнюємо несправність та зручний спосіб передачі.`;
+
+      const listContainer = document.getElementById('modelServicesList');
+      listContainer.innerHTML = BASIC_REPAIR_SERVICES.map(srv => {
+        const displayedPrice = formatRiftPrice(brandId, modelName, srv.title);
+        const displayedTerm = srv.termLabel;
+        return `
+        <div class="p-4 space-y-3 bg-[#191919] hover:bg-[#1D1D1D] transition-colors">
+          <div>
+            <div class="text-[14px] font-bold text-white leading-snug">
+              ${srv.title} <span class="text-[#8E8E93] font-medium">(${modelName})</span>
+            </div>
+            <div class="text-[12px] text-[#8E8E93] mt-0.5">${srv.note}</div>
+          </div>
+
+          <!-- Two Chamfered Info Tags + White Chamfered Action Button (Exact Screenshot 8 structure) -->
+          <div class="flex items-stretch gap-2">
+            <div class="chamfer-tag flex-1 bg-[#222222] border border-[#2C2C2C] py-2 px-2.5 text-center">
+              <div class="text-[10px] text-[#8E8E93]">Вартість</div>
+              <div class="text-[13px] font-extrabold text-white mt-0.5">${displayedPrice}</div>
+            </div>
+
+            <div class="chamfer-tag flex-1 bg-[#222222] border border-[#2C2C2C] py-2 px-2.5 text-center">
+              <div class="text-[10px] text-[#8E8E93]">Термін</div>
+              <div class="text-[13px] font-extrabold text-white mt-0.5">${displayedTerm}</div>
+            </div>
+
+            <button
+              onclick="openConsultSheet('${modelName.replace(/'/g, "\\'")}', '${srv.title.replace(/'/g, "\\'")}')"
+              class="chamfer-btn w-12 shrink-0 bg-white text-[#111111] hover:bg-neutral-200 flex items-center justify-center transition-colors"
+              aria-label="Уточнити вартість у майстра"
+              title="Уточнити вартість у майстра"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      if (changeView) setView('model-detail');
+    }
+
+    // Live Model Search across all brands
+    const searchInput = document.getElementById('globalSearchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const searchSection = document.getElementById('searchResultsSection');
+    const searchGrid = document.getElementById('searchResultsGrid');
+
+    searchInput?.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        clearSearch();
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      searchSection.classList.remove('hidden');
+
+      const matches = [];
+      Object.values(BRANDS_CATALOG).forEach(brand => {
+        brand.models.forEach(model => {
+          if (model.toLowerCase().includes(q) || brand.name.toLowerCase().includes(q)) {
+            matches.push({ brandId: brand.id, model });
+          }
+        });
+      });
+
+      if (matches.length === 0) {
+        searchGrid.innerHTML = `
+          <div class="col-span-2 rift-card rounded-xl p-4 text-center space-y-2">
+            <div class="text-xs text-[#8E8E93]">Модель не знайдена у базовому списку</div>
+            <button onclick="openConsultSheet('${e.target.value.replace(/'/g, "\\'")}', 'Уточнення вартості ремонту')" class="px-4 py-2 rounded-lg bg-white text-[#111111] font-bold text-xs">
+              Запитати майстра про цю модель
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      searchGrid.innerHTML = matches.slice(0, 12).map(m => `
+        <button
+          onclick="clearSearch(); selectModel('${m.brandId}', '${m.model.replace(/'/g, "\\'")}')"
+          class="py-3 px-3 rounded-xl bg-[#222222] hover:bg-white hover:text-[#111111] border border-[#2E2E2E] text-[12px] font-bold text-white text-center transition-colors"
+        >
+          ${m.model}
+        </button>
+      `).join('');
+    });
+
+    function clearSearch() {
+      if (searchInput) searchInput.value = '';
+      clearBtn?.classList.add('hidden');
+      searchSection?.classList.add('hidden');
+    }
+
+    function triggerSearchFocus() {
+      searchInput?.focus();
+    }
+
+    // Accordions on Home Page
+    document.querySelectorAll('.acc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const plus = btn.querySelector('.acc-plus');
+        const isHidden = content.classList.contains('hidden');
+        content.classList.toggle('hidden');
+        plus.textContent = isHidden ? '−' : '+';
+      });
+    });
+
+    // Consultation Bottom Sheet Modal
+    function openConsultSheet(modelName, serviceName) {
+      document.getElementById('sheetModelInput').value = modelName && modelName !== 'Не обрано' ? modelName : '';
+      document.getElementById('sheetServiceInput').value = serviceName || '';
+      const modal = document.getElementById('consultModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConsultSheet() {
+      const modal = document.getElementById('consultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('consultModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'consultModal') closeConsultSheet();
+    });
+
+    function buildConsultMessage() {
+      const model = document.getElementById('sheetModelInput').value.trim() || 'Не вказано';
+      const service = document.getElementById('sheetServiceInput').value.trim() || 'Консультація';
+      const delivery = document.getElementById('sheetDeliverySelect').value;
+      return `Вітаю, RIFT! Підкажіть вартість та терміни:\n• Модель: ${model}\n• Послуга: ${service}\n• Передача: ${delivery}`;
+    }
+
+    function sendConsultToTelegram() {
+      const msg = buildConsultMessage();
+      window.open(`https://t.me/rift_eraser?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      closeConsultSheet();
+    }
+
+    function copyConsultText() {
+      copyToClipboard(buildConsultMessage(), 'Текст звернення скопійовано');
+    }
+
+    // Clipboard helper
+    function copyToClipboard(text, toastLabel) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastLabel || 'Скопійовано');
+      } catch (e) {
+        showToast('Не вдалося скопіювати');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(window._riftToast);
+      window._riftToast = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // Explicit window bindings for inline handlers (iOS Safari / embedded WebViews).
+    Object.assign(window, {
+      goHome, openModelsTab, openMoreTab, selectBrand, selectModel,
+      clearSearch, triggerSearchFocus, openConsultSheet, closeConsultSheet,
+      sendConsultToTelegram, copyConsultText, copyToClipboard, showToast,
+      renderBreadcrumbs, setView
+    });
+
+    // Initialize initial breadcrumbs
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBreadcrumbs();
+      updateRiftExchangeRate();
+      setInterval(updateRiftExchangeRate, 30 * 60 * 1000);
+    });
+  </script>
+</body>
+</html>
